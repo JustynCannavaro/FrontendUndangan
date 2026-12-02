@@ -5,7 +5,7 @@ import { CloudDivider, Lantern, Seal } from "../../components/Decor";
 
 export default function AdminLogin() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ email: "admin@undangan.test", password: "password" });
+  const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -85,14 +85,9 @@ export default function AdminLogin() {
             </button>
           </form>
 
-          <div className="auth__demo">
-            <p>Akun demo</p>
-            <code>admin@undangan.test</code>
-            <code>password</code>
-          </div>
           <p className="fineprint">
-            Token admin disimpan di sessionStorage dan hilang saat tab ditutup. Sesi tamu
-            menggunakan cookie HttpOnly dari server.
+            Gunakan akun admin yang diberikan secara privat untuk acara Anda. Jangan
+            membagikan detail masuk kepada tamu undangan.
           </p>
         </div>
       </section>

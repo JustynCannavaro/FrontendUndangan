@@ -2,43 +2,65 @@ import { Link } from "react-router-dom";
 import { CloudDivider, Lantern, Peony, Seal } from "../components/Decor";
 
 const FEATURES = [
-  ["囍", "Undangan milik sendiri", "Setiap pasangan punya alamat undangan unik, misalnya /han-jen. Satu platform, banyak acara, data terpisah."],
-  ["柬", "RSVP tanpa akun", "Tamu cukup membuka tautan dan mengonfirmasi kehadiran. Rekap dan ekspor CSV tersedia untuk admin."],
-  ["语", "Buku tamu termoderasi", "Ucapan tampil setelah disetujui. Admin dapat menyetujui, menolak, atau menghapus dengan jejak audit."],
-  ["影", "Galeri kenangan tamu", "Tamu mengirim foto atau video dengan kode acara. Semua tersimpan privat dan menunggu persetujuan."],
-  ["金", "Angpao digital", "Tampilkan rekening bank atau e-wallet, catat hadiah fisik, dan verifikasi transfer secara manual."],
-  ["锁", "Kode akses & privasi", "Kode disimpan sebagai hash, sesi tamu berbatas waktu, dan media hanya bisa diakses pihak berwenang."],
+  ["囍", "Subfolder pribadi", "Setiap pasangan memiliki URL khusus seperti /han-jen. Tamu langsung masuk ke acara tanpa akun."],
+  ["影", "Wedding Memories", "Tamu mengirim foto dan video dengan kode acara. Kiriman menunggu moderasi sebelum tampil di album."],
+  ["金", "Angpao digital", "Info rekening dan QRIS bisa diaktifkan sesuai kebutuhan, dengan kontrol privasi dan verifikasi."],
+  ["柬", "RSVP & buku tamu", "Kelola konfirmasi kehadiran, ucapan, panduan busana, dan tautan Google Maps dalam satu tempat."],
 ];
 
 const PACKAGES = [
   {
-    name: "Silver",
-    price: "Rp 199rb",
-    tag: "Untuk acara intim",
-    items: ["1 undangan", "RSVP & buku tamu", "Galeri 2 GB", "Kode akses tamu"],
+    name: "Starter",
+    price: "Rp 249.000",
+    tag: "Untuk kebutuhan inti",
+    items: ["1 tema pilihan siap pakai", "Info acara, peta & dresscode", "RSVP & buku tamu digital", "Masa aktif 6 bulan"],
   },
   {
-    name: "Gold",
-    price: "Rp 349rb",
-    tag: "Paling banyak dipilih",
+    name: "Signature",
+    price: "Rp 499.000",
+    tag: "Terpopuler",
     featured: true,
-    items: ["1 undangan", "RSVP, buku tamu, angpao", "Galeri 10 GB", "Moderasi media", "Domain kustom"],
+    items: ["Semua fitur Starter", "Kamera tamu Wedding Memories 10 GB", "Moderasi galeri & kode akses", "Angpao digital + kontrol privasi"],
   },
   {
-    name: "Platinum",
-    price: "Rp 599rb",
-    tag: "Untuk keluarga besar",
-    items: ["3 undangan", "Semua fitur Gold", "Galeri 30 GB", "Prioritas dukungan", "Laporan lengkap"],
+    name: "Royal Custom",
+    price: "Rp 899.000",
+    tag: "Desain khusus pasangan",
+    items: ["Semua fitur Signature", "Desain kustom khusus pasangan", "Penyimpanan Wedding Memories 30 GB", "Ekspor catatan angpao & buku tamu"],
   },
 ];
 
 const FAQ = [
-  ["Apakah tamu harus membuat akun?", "Tidak. Tamu membuka tautan undangan langsung. Untuk galeri kenangan, tamu cukup memasukkan satu kode acara yang berlaku selama sesi."],
-  ["Apakah foto langsung tampil di galeri?", "Tidak. Semua kiriman berstatus menunggu moderasi. Admin memeriksa lalu menentukan status dan visibilitasnya."],
-  ["Bisakah kode akses diganti?", "Bisa. Admin dapat membuat kode baru kapan saja. Kode lama tidak dapat ditampilkan lagi karena disimpan sebagai hash."],
-  ["Apakah data angpao terlihat publik?", "Hanya informasi rekening yang sengaja diaktifkan pasangan. Catatan nominal dan verifikasi hanya dapat diakses admin."],
-  ["Apakah bisa memakai domain sendiri?", "Bisa pada paket Gold ke atas. Konfigurasi domain dilakukan saat pemasangan."],
+  ["Apakah tamu harus membuat akun untuk membuka undangan?", "Tidak. Tamu cukup membuka tautan undangan acara. Khusus area kamera Wedding Memories, tamu memasukkan kode acara satu kali selama sesi berlangsung."],
+  ["Apakah foto dari kamera tamu langsung tampil di galeri?", "Tidak langsung tampil. Semua foto dan video menunggu moderasi agar pasangan dapat meninjau dan menyetujuinya terlebih dahulu."],
+  ["Bisakah info angpao digital disembunyikan atau diatur privasinya?", "Bisa. Pasangan dapat mengaktifkan atau menonaktifkan bagian angpao digital dari dashboard admin."],
+  ["Apakah undangan pelanggan tampil di katalog publik?", "Tidak. Halaman ini hanya menampilkan contoh tema. Tautan undangan pelanggan dibagikan langsung kepada pasangan dan tamunya."],
+  ["Apakah setiap pelanggan mendapat dashboard sendiri?", "Bisa. Setiap pelanggan perlu akun admin tersendiri, dan server harus memeriksa hak aksesnya pada setiap permintaan data."],
 ];
+
+const DEMOS = [
+  {
+    name: "Undangan Han & Jen",
+    slug: "weddingmemories.id/han-jen",
+    description: "Tema Imperial Crimson & Gold dengan info acara, lokasi Gedung PGSD Bukittinggi, Wedding Memories, angpao digital, dan buku tamu.",
+    label: "Demo interaktif",
+    demo: true,
+  },
+  {
+    name: "Minimalist Ivory",
+    slug: "Contoh tema",
+    description: "Tata letak editorial bernuansa gading dan sage untuk resepsi taman atau perayaan modern yang intim.",
+    label: "Tema contoh",
+  },
+  {
+    name: "Javanese Royal",
+    slug: "Contoh tema",
+    description: "Sentuhan hijau zamrud dan aksen emas untuk acara adat Jawa, Sunda, atau resepsi malam.",
+    label: "Tema contoh",
+  },
+];
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Landing() {
   return (
@@ -47,22 +69,20 @@ export default function Landing() {
         <Link to="/" className="site-nav__brand">
           <span className="site-nav__mark">囍</span>
           <span>
-            Wedding <b>Memories</b>
+            WeddingMemories.id
           </span>
         </Link>
         <nav>
           <a href="#fitur">Fitur</a>
-          <a href="#paket">Paket</a>
-          <a href="#demo">Demo</a>
+          <a href="#demo">Demo Undangan</a>
+          <a href="#paket">Paket Harga</a>
           <a href="#faq">FAQ</a>
         </nav>
         <div className="site-nav__actions">
           <Link to="/admin/login" className="btn btn--ghost btn--sm">
             Masuk admin
           </Link>
-          <Link to="/han-jen" className="btn btn--primary btn--sm">
-            Lihat undangan
-          </Link>
+          <Link to="/demo/han-jen" className="btn btn--primary btn--sm">Lihat undangan</Link>
         </div>
       </header>
 
@@ -71,26 +91,25 @@ export default function Landing() {
         <Lantern className="site-hero__lantern site-hero__lantern--1" scale={0.9} />
         <Lantern className="site-hero__lantern site-hero__lantern--2" scale={0.65} delay={1.2} />
         <div className="site-hero__copy">
-          <p className="kicker">Undangan pernikahan digital · 婚礼请柬</p>
+          <p className="kicker">Platform Undangan Digital Multi-Acara</p>
           <h1>
-            Undangan yang <em>berkesan</em>,<br />
-            kenangan yang <em>tersimpan</em>.
+            Satu platform induk untuk <em>undangan</em> &amp; memori pernikahan.
           </h1>
           <p className="site-hero__lead">
-            Satu platform untuk undangan, RSVP, buku tamu, galeri foto tamu, dan angpao
-            digital — dengan nuansa klasik Tionghoa yang hangat.
+            Setiap pasangan mendapatkan tautan undangan pribadi seperti{" "}
+            <code>weddingmemories.id/han-jen</code>. Tamu cukup membuka link tanpa login
+            untuk melihat jadwal, lokasi, dresscode, mengirim angpao, dan mengabadikan
+            momen lewat kamera tamu.
           </p>
           <div className="site-hero__cta">
-            <Link to="/han-jen" className="btn btn--primary">
-              Lihat demo undangan
-            </Link>
-            <Link to="/admin/login" className="btn btn--ghost">
-              Coba dashboard
-            </Link>
+            <Link to="/demo/han-jen" className="btn btn--primary">Lihat undangan</Link>
+            <a href="#paket" className="btn btn--ghost">Lihat paket harga</a>
           </div>
-          <p className="site-hero__note">
-            Demo tamu: kode <code>LOVE2027</code> · Admin: <code>admin@undangan.test</code> / <code>password</code>
-          </p>
+          <div className="site-hero__stats">
+            <div><strong>Pribadi</strong><span>Link tiap pasangan</span></div>
+            <div><strong>Instan</strong><span>Tamu tanpa akun</span></div>
+            <div><strong>Kurasi</strong><span>Galeri lebih aman</span></div>
+          </div>
         </div>
 
         <div className="site-hero__art" aria-hidden="true">
@@ -99,9 +118,9 @@ export default function Landing() {
               <Seal />
               <p>The Wedding of</p>
               <h2>Han <span>&</span> Jen</h2>
-              <p className="site-hero__card-date">08 · 06 · 2027</p>
+              <p className="site-hero__card-date">08 · 06 · 2024</p>
               <div className="site-hero__card-rule" />
-              <p className="site-hero__card-small">Grand Ballroom · Jakarta</p>
+              <p className="site-hero__card-small">Gedung PGSD · Bukittinggi</p>
             </div>
             <Peony className="site-hero__peony" />
           </div>
@@ -144,32 +163,37 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="site-demo" id="demo">
-        <div className="site-demo__panel">
-          <p className="kicker">Demo langsung</p>
-          <h2>Lihat undangan Han & Jen</h2>
+      <section className="site-section site-section--tint" id="demo">
+        <div className="site-section__head">
+          <p className="kicker">Demo undangan</p>
+          <h2>Contoh tema &amp; demo undangan</h2>
           <p>
-            Nuansa maroon tua, emas, lampion, dan motif awan. Coba RSVP, kirim ucapan,
-            buka galeri dengan kode tamu, dan jelajahi dashboard admin.
+            Coba demo Han &amp; Jen untuk melihat pengalaman undangan lengkap. Undangan
+            pelanggan tidak ditampilkan dalam katalog publik; setiap pasangan membagikan
+            tautannya sendiri.
           </p>
-          <div className="site-demo__actions">
-            <Link to="/han-jen" className="btn btn--gold">
-              Buka undangan demo
-            </Link>
-            <Link to="/han-jen?to=Keluarga%20Wijaya" className="btn btn--outline-light">
-              Contoh dengan nama tamu
-            </Link>
-          </div>
-          <ul className="site-demo__facts">
-            <li><strong>1</strong> undangan multi-tenant</li>
-            <li><strong>6</strong> modul tamu & admin</li>
-            <li><strong>100%</strong> data privat</li>
-          </ul>
         </div>
-        <div className="site-demo__art" aria-hidden="true">
-          <span className="site-demo__ring" />
-          <span className="site-demo__seal">囍</span>
-          <Lantern className="site-demo__lantern" scale={0.8} />
+        <div className="demo-catalog">
+          {DEMOS.map((item) => (
+            <article className={`demo-card ${item.demo ? "demo-card--featured" : ""}`} key={item.name}>
+              <div className={`demo-card__cover ${item.demo ? "demo-card__cover--crimson" : ""}`}>
+                <span>{item.demo ? "囍" : "婚"}</span>
+                <small>{item.label}</small>
+              </div>
+              <div className="demo-card__body">
+                <h3>{item.name}</h3>
+                <p className="demo-card__slug">{item.slug}</p>
+                <p>{item.description}</p>
+              </div>
+              <div className="demo-card__actions">
+                {item.demo ? (
+                  <Link to="/demo/han-jen" className="btn btn--primary btn--wide">Buka demo Han &amp; Jen</Link>
+                ) : (
+                  <a href="#paket" className="btn btn--ghost btn--wide">Lihat paket tema</a>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -193,9 +217,9 @@ export default function Landing() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <Link to="/admin/login" className={`btn ${p.featured ? "btn--primary" : "btn--ghost"}`}>
-                Mulai sekarang
-              </Link>
+              <a href="#demo" className={`btn ${p.featured ? "btn--primary" : "btn--ghost"}`}>
+                Lihat contoh undangan
+              </a>
             </article>
           ))}
         </div>
@@ -247,14 +271,12 @@ export default function Landing() {
       <section className="site-cta">
         <Seal />
         <h2>Siap membuat undangan Anda?</h2>
-        <p>Mulai dari dashboard, atau lihat demo untuk merasakan pengalamannya.</p>
+        <p>Lihat demo terlebih dahulu, atau masuk ke dashboard admin yang diberikan khusus untuk acara Anda.</p>
         <div className="site-cta__actions">
           <Link to="/admin/login" className="btn btn--primary">
-            Masuk dashboard
+            Masuk admin
           </Link>
-          <Link to="/han-jen" className="btn btn--ghost">
-            Lihat demo
-          </Link>
+          <Link to="/demo/han-jen" className="btn btn--ghost">Lihat undangan</Link>
         </div>
       </section>
 
@@ -262,7 +284,7 @@ export default function Landing() {
         <div className="site-footer__brand">
           <span className="site-footer__mark">囍</span>
           <div>
-            <strong>Wedding Memories</strong>
+            <strong>WeddingMemories.id</strong>
             <p>Undangan pernikahan digital bernuansa Tionghoa.</p>
           </div>
         </div>
@@ -273,8 +295,7 @@ export default function Landing() {
           <Link to="/admin/login">Admin</Link>
         </div>
         <p className="site-footer__copy">
-          © {new Date().getFullYear()} Wedding Memories · Demo lokal. Dibangun dengan React
-          &amp; Laravel.
+          © {CURRENT_YEAR} WeddingMemories.id — Platform Undangan Pernikahan Multi-Tenant.
         </p>
       </footer>
     </div>

@@ -105,10 +105,10 @@ export default function Dashboard() {
     <div className="dash">
       <div className="dash__intro">
         <div>
-          <p className="kicker">Ringkasan</p>
-          <h2>Selamat datang kembali</h2>
+          <p className="kicker">Dashboard pasangan</p>
+          <h2>Undangan Anda</h2>
           <p className="muted">
-            Pantau acara, RSVP, dan kiriman tamu yang menunggu persetujuan.
+            Kelola tautan undangan, pantau RSVP, dan tinjau kiriman tamu dari dashboard privat.
           </p>
         </div>
         <button className="btn btn--primary" onClick={() => setShowForm((v) => !v)}>
@@ -213,7 +213,7 @@ export default function Dashboard() {
 
       <div className="stat-grid">
         <article className="stat">
-          <p>Acara</p>
+          <p>Undangan</p>
           <strong>{stats.events}</strong>
           <span>{stats.published} dipublikasikan</span>
         </article>
@@ -242,11 +242,11 @@ export default function Dashboard() {
       <div className="dash__grid">
         <section className="card">
           <div className="card__head">
-            <h3>Acara Anda</h3>
-            <span className="muted">{events.length} acara</span>
+            <h3>Daftar undangan privat</h3>
+            <span className="muted">{events.length} undangan</span>
           </div>
           {events.length === 0 ? (
-            <p className="empty">Belum ada acara. Buat acara pertama Anda.</p>
+            <p className="empty">Belum ada undangan di akun ini. Buat acara pertama Anda.</p>
           ) : (
             <div className="table-wrap">
               <table className="table">

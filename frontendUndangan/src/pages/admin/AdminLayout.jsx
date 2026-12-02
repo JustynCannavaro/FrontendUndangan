@@ -21,19 +21,16 @@ export default function AdminLayout() {
           <span>囍</span>
           <div>
             <strong>Wedding Memories</strong>
-            <small>Admin panel</small>
+            <small>Admin pasangan</small>
           </div>
         </Link>
 
         <nav className="admin-side__nav">
           <NavLink to="/admin" end>
-            <span className="admin-side__icon">◎</span> Ringkasan
+            <span className="admin-side__icon">◎</span> Daftar undangan
           </NavLink>
           <Link to="/admin?baru=1">
             <span className="admin-side__icon">＋</span> Acara baru
-          </Link>
-          <Link to="/han-jen" target="_blank">
-            <span className="admin-side__icon">↗</span> Lihat undangan
           </Link>
         </nav>
 

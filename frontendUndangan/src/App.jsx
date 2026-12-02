@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { getToken } from "./api";
 import Landing from "./pages/Landing";
 import Invitation from "./pages/Invitation";
+import HanJenInvitation from "./pages/HanJenInvitation";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminLayout from "./pages/admin/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
@@ -28,6 +29,7 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/demo/han-jen" element={<HanJenInvitation />} />
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route
           path="/admin"
